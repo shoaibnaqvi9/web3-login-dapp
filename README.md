@@ -25,5 +25,5 @@ A minimal React app that demonstrates wallet login using Wagmi, WalletConnect, M
    ```
 
 ## Notes
-- WalletConnect is preconfigured with a demo `projectId` in `src/wagmiConfig.js`; replace it with your own for production use.
-- To use Sepolia in addition to mainnet, add `sepolia` to the `configureChains` call in `src/wagmiConfig.js` (import it from `wagmi/chains` and include it in the chain list). 
+- Set your WalletConnect project id in `.env` as `VITE_WALLETCONNECT_PROJECT_ID=your_id` (the app will throw if it is missing).
+- To use Sepolia in addition to mainnet, add `sepolia` to the `configureChains` call in `src/wagmiConfig.js` (import it from `wagmi/chains` and include it in the chain list).
