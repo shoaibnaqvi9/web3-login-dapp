@@ -1,8 +1,8 @@
 import { configureChains, createConfig } from 'wagmi';
-import { mainnet } from 'wagmi/chains';
-import { publicProvider } from 'wagmi/providers/public';
+import { mainnet, sepolia } from 'wagmi/chains';
 import { MetaMaskConnector } from 'wagmi/connectors/metaMask';
 import { WalletConnectConnector } from 'wagmi/connectors/walletConnect';
+import { publicProvider } from 'wagmi/providers/public';
 
 const projectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID;
 if (!projectId) {
@@ -14,7 +14,7 @@ if (!projectId) {
 // publicClient - used for reading blockchain data via public RPC
 // webSocketPublicClient - provides real-time event subscriptions via WebSocket
 const { chains, publicClient, webSocketPublicClient } = configureChains(
-  [mainnet],
+  [mainnet, sepolia],
   [publicProvider()]
 );
 
