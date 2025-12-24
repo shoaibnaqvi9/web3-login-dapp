@@ -9,10 +9,6 @@ if (!projectId) {
   throw new Error('VITE_WALLETCONNECT_PROJECT_ID is not set. Add it to your .env file.');
 }
 
-// Configure chains and providers for Wagmi
-// chains - array of supported blockchain networks
-// publicClient - used for reading blockchain data via public RPC
-// webSocketPublicClient - provides real-time event subscriptions via WebSocket
 const { chains, publicClient, webSocketPublicClient } = configureChains(
   [mainnet, sepolia],
   [publicProvider()]
@@ -24,7 +20,10 @@ export const wagmiConfig = createConfig({
   connectors: [
     // MetaMask connector allows to connect MetaMask browser extension
     new MetaMaskConnector({ 
-      chains 
+      chains,
+      options: {
+        shimDisconnect: true,
+      }
     }),
     // WalletConnect protocol with QR code modal
     new WalletConnectConnector({
